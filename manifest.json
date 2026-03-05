@@ -1,0 +1,87 @@
+{
+  "required_api_version": "^2.0.0",
+  "name": "Local Wallpaper",
+  "description": "Search and set local wallpapers",
+  "developer_name": "iguruspain",
+  "icon": "images/icon.png",
+  "options": {
+    "query_debounce": 0.1
+  },
+  "preferences": [
+    {
+      "id": "keyword",
+      "type": "keyword",
+      "name": "Local Wallpaper",
+      "description": "Search and set local wallpapers",
+      "default_value": "lw"
+    },
+    {
+      "id": "result_limit",
+      "type": "select",
+      "name": "Result Limit",
+      "description": "Number of results to display",
+      "default_value": "10",
+      "options": [
+        {
+          "text": "5",
+          "value": "5"
+        },
+        {
+          "text": "10",
+          "value": "10"
+        },
+        {
+          "text": "15",
+          "value": "15"
+        },
+        {
+          "text": "20",
+          "value": "20"
+        }
+      ]
+    },
+    {
+      "id": "wallpaper_dir",
+      "type": "input",
+      "name": "Wallpaper Directory",
+      "description": "Absolute path to the directory containing your wallpapers",
+      "default_value": "~/Pictures/Wallpapers"
+    },
+    {
+      "id": "desktop_environment",
+      "type": "select",
+      "name": "Desktop Environment",
+      "description": "Select your desktop environment for how the wallpaper will be applied",
+      "default_value": "KDE Plasma",
+      "options": [
+        {
+          "text": "Hyprland",
+          "value": "Hyprland"
+        },
+        {
+          "text": "Sway",
+          "value": "Sway"
+        },
+        {
+          "text": "i3 (with feh)",
+          "value": "i3 (with feh)"
+        },
+        {
+          "text": "GNOME",
+          "value": "GNOME"
+        },
+        {
+          "text": "KDE Plasma",
+          "value": "KDE Plasma"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "type": "input",
+      "name": "Custom Command",
+      "description": "Optional script to run after setting wallpaper. Use %s for the path of the wallpaper file.",
+      "default_value": ""
+    }
+  ]
+}
