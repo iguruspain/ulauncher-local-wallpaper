@@ -1,6 +1,7 @@
 import os
 import glob
 import subprocess
+import shlex
 import logging
 from PIL import Image
 
@@ -96,7 +97,7 @@ class KeywordQueryEventListener(EventListener):
             ])
 
         # Supported image extensions
-        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp')
+        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp', '*.gif')
         images = []
         for ext in extensions:
             images.extend(glob.glob(os.path.join(wallpaper_dir, ext)))
@@ -162,8 +163,12 @@ class ItemEnterEventListener(EventListener):
             
             # 2. Execute custom command if present
             if custom_command:
-                # Replace %s with the image path. Wrap in quotes if needed
-                cmd_to_run = custom_command.replace("%s", f"{image_path}")
+                # If the user provided a %s placeholder, replace it with a
+                # shell-escaped image path. Otherwise append the path.
+                if "%s" in custom_command:
+                    cmd_to_run = custom_command.replace("%s", shlex.quote(image_path))
+                else:
+                    cmd_to_run = f"{custom_command} {shlex.quote(image_path)}"
                 # Use shell=True so the user can use pipes, bash scripts, etc.
                 subprocess.Popen(cmd_to_run, shell=True)
                 
