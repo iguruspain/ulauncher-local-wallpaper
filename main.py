@@ -97,7 +97,7 @@ class KeywordQueryEventListener(EventListener):
             ])
 
         # Supported image extensions
-        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp', '*.gif')
+        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp')
         images = []
         for ext in extensions:
             images.extend(glob.glob(os.path.join(wallpaper_dir, ext)))
