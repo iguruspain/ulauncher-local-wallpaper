@@ -35,11 +35,26 @@ def generate_thumbnail(image_path, cache_dir, size=(256, 256)):
     if not os.path.exists(thumb_jpg) or os.path.getmtime(image_path) > os.path.getmtime(thumb_jpg):
         try:
             with Image.open(image_path) as img:
-                img.thumbnail(size)
-                # Convert to RGB to avoid issues saving as JPEG if it has alpha
-                if img.mode != 'RGB':
+                # Ensure we only use the first frame if it's an animated GIF
+                if getattr(img, "is_animated", False):
+                    img.seek(0)
+                
+                # Convert to RGBA first if it has a P palette (common in GIFs) or Alpha channel
+                # Then put a solid background to avoid black artifacts and finally to RGB.
+                if img.mode in ('RGBA', 'LA', 'P') or 'transparency' in img.info:
+                    img = img.convert('RGBA')
+                    # Create black background (or preferred color) for transparent areas
+                    bg = Image.new('RGB', img.size, (0, 0, 0))
+                    # Paste using alpha as mask
+                    bg.paste(img, mask=img.getchannel('A'))
+                    img = bg
+                elif img.mode != 'RGB':
                     img = img.convert('RGB')
-                # Save as JPEG as it's typically smaller and faster
+                
+                # Now generate the thumbnail on the converted image
+                img.thumbnail(size)
+                
+                # Save as JPEG
                 img.save(thumb_jpg, "JPEG")
                 return thumb_jpg
         except Exception as e:
@@ -97,7 +112,7 @@ class KeywordQueryEventListener(EventListener):
             ])
 
         # Supported image extensions
-        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp')
+        extensions = ('*.png', '*.jpg', '*.jpeg', '*.webp', '*.bmp', '*.gif')
         images = []
         for ext in extensions:
             images.extend(glob.glob(os.path.join(wallpaper_dir, ext)))
