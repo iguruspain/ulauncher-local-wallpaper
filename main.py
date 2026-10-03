@@ -86,7 +86,7 @@ def set_wallpaper(image_path, desktop_env):
             d.writeConfig('Image', 'file://{image_path}');
         }}
         """
-        subprocess.run(['qdbus', 'org.kde.plasmashell', '/PlasmaShell', 'org.kde.PlasmaShell.evaluateScript', script], check=False)
+        subprocess.run(['qdbus6', 'org.kde.plasmashell', '/PlasmaShell', 'org.kde.PlasmaShell.evaluateScript', script], check=False)
 
 
 class KeywordQueryEventListener(EventListener):
